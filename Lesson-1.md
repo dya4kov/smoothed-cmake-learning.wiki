@@ -134,3 +134,69 @@ The variable **CMAKE_CURRENT_SOURCE_DIR** contains the path to the directory, wh
 ```cmake
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 ```
+# Step 5: Install Header Files
+Software is usually distributed with the pre-built binary executables (`prefix/bin`) and libraries (`prefix/lib`). The option for developers also include installation of header files which provide interfaces for libraries, so that you are able to use functional of other projects in your code. Installation of headers is performed via the command:
+```cmake
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/main.h DESTINATION include)
+```
+where **include** - the usual name for a directory to store header files. **CMake** creates the **include** directory at specified prefix path and copies the file into it.
+The current **CMakeLists.txt** should look like:
+```cmake
+project(smoothed-cmake-learning)
+
+include_directories(${PROJECT_SOURCE_DIR})
+
+add_executable(scl main.cxx)
+install(TARGETS scl DESTINATION bin)
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/main.h DESTINATION include)
+```
+# Step 6: Configure Headers with CMake
+**CMake** allows to configure files before building. For example, values of **CMake** variables may be passed into project header files what is convenient way to set up the `#define` statements. By the agreement, header files that should be configured are named via ".in". Now, create the file **main.h.in** in the project root directory:
+```C++
+#pragma once
+#define VERSION_MAJOR @VERSION_MAJOR@
+#define VERSION_MINOR @VERSION_MINOR@
+#define VERSION_PATCH @VERSION_PATCH@
+```
+The difference between **main.h.in** and the **main.h** is that macro definitions are set with the values placed between '@' symbols as `@VARIABLE_NAME@`. Values for these variables are placed by CMake during configuration of the **main.h.in**.
+First, add variables and their values to the **CMakeLists.txt** under the project name:
+```cmake
+set(VERSION_MAJOR 0)
+set(VERSION_MINOR 0)
+set(VERSION_PATCH 0)
+```
+Next, proceed to configuring the file **main.h.in**. **CMake** provides the following command (whitespaces are omitted):
+```cmake
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/main.h.in
+    ${CMAKE_CURRENT_BINARY_DIR}/main.h
+)
+```
+Here **CMAKE_CURRENT_BINARY_DIR** contains the path to the root of our **build** directory (the same as **PROJECT_BINARY_DIR**). If the file is not in the project root directory (**PROJECT_SOURCE_DIR**), **CMake** creates the corresponding subfolder in the build directory, and path to it is contained in **CMAKE_CURRENT_BINARY_DIR**. It is convenient to place the configured files to the build directory so that contents of a project root are not changed. But, the correct include path and the path for **main.h** to install should be now specified as follows:
+```cmake
+include_directories(${PROJECT_BINARY_DIR})
+```
+```cmake
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/main.h DESTINATION include)
+```
+The resulting **CMakeLists.txt** ('#' is used for comments):
+```cmake
+project(smoothed-cmake-learning)
+# setting version variables
+set(VERSION_MAJOR 0)
+set(VERSION_MINOR 0)
+set(VERSION_PATCH 0)
+# configure file main.h.in and place it to build directory
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/main.h.in
+    ${CMAKE_CURRENT_BINARY_DIR}/main.h
+)
+# set include path as the build directory
+include_directories(${PROJECT_BINARY_DIR})
+# build and install executable to prefix/bin
+add_executable(scl main.cxx)
+install(TARGETS scl DESTINATION bin)
+# copy configured header to prefix/include
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/main.h DESTINATION include)
+```
+Now it is possible to play with the versioning: change it in **CMakeLists.txt**, build, and run the executable scl.
