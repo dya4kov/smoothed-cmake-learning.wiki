@@ -34,3 +34,26 @@ Execute the binary via the command:
 ```
 $ ./scl
 ```
+# Step 2: Build with CMake
+Now we perform the same procedure using **CMake**. The instructions for the build system are written in the **CMakeLists.txt** files. So, create the **CMakeLists.txt** in the root directory of the project. The first line of the file should specify the project name:
+```cmake
+project(smoothed-cmake-learning)
+```
+Next, add to **CMakeLists.txt** a line to build the executable **scl**:
+```cmake
+add_executable(scl main.cxx)
+```
+As **CMake** runs through the source files, it creates the proper build files which are convenient to place into a separate directory, which we call **build**, for example. Create the directory **build** in the project root and run **cmake** command from it:
+```
+$ mkdir build
+$ cd build
+$ cmake ../
+```
+At this point, **CMake** creates files which are necessary to build a project. Finally, to build the executable **scl**, run GNU **make** from the build directory:
+```
+$ make
+```
+The target **scl** should be built and placed to the **build** directory. You can run the program just here:
+```
+$ ./scl
+```
