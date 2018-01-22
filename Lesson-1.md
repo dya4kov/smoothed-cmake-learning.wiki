@@ -75,7 +75,7 @@ As soon as `/usr/local/bin` is in your **PATH** environment variable (check it b
 ```bash
 $ scl
 ```
-To specify another install prefix, from the **build** directory run **CMake** with a required prefix passed to a **CMake** variable **CMAKE_INSTALL_PREFIX** (for example, `/path/to/smoothed-cmake-learning/install`). In order to avoid errors at changing default install prefix, clean the **build** directory:
+To specify another install prefix, run **CMake** from the **build** directory with a required prefix passed to a **CMake** variable **CMAKE_INSTALL_PREFIX** (for example, `/path/to/smoothed-cmake-learning/install`). In order to avoid errors at changing default install prefix, clean the **build** directory:
 ```bash
 $ rm -r ./*
 ```
@@ -99,4 +99,38 @@ $ export PATH=/path/to/smoothed-cmake-learning/install/bin:${PATH}
 and then run:
 ```bash
 $ scl
+```
+# Step 4: Set Up Include Directories with CMake
+To study the **CMake** way to handle header files let us place macro definitions of version variables from **main.cxx** to **main.h**, and include it:
+```C++
+// smoothed-cmake-learning/main.h
+#pragma once
+#define VERSION_MAJOR 0
+#define VERSION_MINOR 0
+#define VERSION_PATCH 0
+```
+```C++
+// smoothed-cmake-learning/main.cxx
+#include <iostream>
+#include "main.h"
+int main() {
+    std::cout << "Smoothed CMake Learning, " 
+              << "version "
+              << VERSION_MAJOR << "."
+              << VERSION_MINOR << "."
+              << VERSION_PATCH << std::endl;
+}
+```
+As soon as files **main.cxx** and **main.h** are in the same directory, **main.h** is visible at compilation, so you can go to the **build** directory and build your project without issues. However, the proper way is to specify include directories for compiler so that you are able to use the following notation:
+```C++
+#include <main.h>
+```
+It can be done with the following command in **CMakeLists.txt**:
+```cmake
+include_directories(${PROJECT_SOURCE_DIR})
+```
+The variable **PROJECT_SOURCE_DIR** contains the path to the project root directory which we pass as parameter at **cmake** command execution. The command above passes the include path to compiler as `-I${PROJECT_SOURCE_DIR}` via the build system, so that **main.h** becomes visible.
+The variable **CMAKE_CURRENT_SOURCE_DIR** contains the path to the directory, which contains the **CMakeLists.txt** from which it is referred. So, for the **CMakeLists.txt** in the project root  **CMAKE_CURRENT_SOURCE_DIR** and **PROJECT_SOURCE_DIR** are the same, and one may write here:
+```cmake
+include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 ```
