@@ -15,11 +15,11 @@ Create the file **main.cxx** and put the following code into it:
 #define VERSION_PATCH 0
 
 int main() {
-	std::cout << "Smoothed CMake Learning, " 
-	          << "version "
-	          << VERSION_MAJOR << "."
-	          << VERSION_MINOR << "."
-	          << VERSION_PATCH << std::endl;
+    std::cout << "Smoothed CMake Learning, " 
+              << "version "
+              << VERSION_MAJOR << "."
+              << VERSION_MINOR << "."
+              << VERSION_PATCH << std::endl;
 }
 ```
 Next, build the executable **scl** using the **g++** compiler command:
@@ -56,4 +56,47 @@ $ make
 The target **scl** should be built and placed to the **build** directory. You can run the program just here:
 ```
 $ ./scl
+```
+# Step 3: Install with CMake
+**CMake** can create the **install** rule for the generated GNU makefiles. To do this add to **CMakeLists.txt** the following line:
+```cmake
+install(TARGETS scl DESTINATION bin)
+```
+By default, the install prefix is set to `/usr/local`, so this line tells the build system to install the executable **scl** to the directory `/usr/local/bin` after it is built.
+In the **build** directory, run the **cmake** command again:
+```bash
+$ cmake ../
+```
+The rule **install** should be now available in the generated GNU makefile. The installation to `/usr/local` is usually performed with superuser permission (**sudo**) which requires you to type a password:
+```bash
+$ sudo make install
+```
+As soon as `/usr/local/bin` is in your **PATH** environment variable (check it by typing in terminal `echo $PATH`), you are able to run scl as follows:
+```bash
+$ scl
+```
+To specify another install prefix, from the **build** directory run **CMake** with a required prefix passed to a **CMake** variable **CMAKE_INSTALL_PREFIX** (for example, `/path/to/smoothed-cmake-learning/install`). In order to avoid errors at changing default install prefix, clean the **build** directory:
+```bash
+$ rm -r ./*
+```
+Then run **cmake**:
+```bash
+$ cmake -DCMAKE_INSTALL_PREFIX=/path/to/smoothed-cmake-learning/install ../
+```
+Notice that passing values to **CMake** variables from command line starts with _-D_: `-D{VARIABLE_NAME}`.
+If `/path/to/smoothed-cmake-learning/install` is somewhere in your **home** directory (`$ echo $HOME`), superuser permission is not necessary:
+```bash
+$ make install
+```
+To run the program scl, just type:
+```bash
+$ /path/to/smoothed-cmake-learning/install/bin/scl
+```
+or add `/path/to/smoothed-cmake-learning/install/bin` to your **PATH**
+```bash
+$ export PATH=/path/to/smoothed-cmake-learning/install/bin:${PATH}
+```
+and then run:
+```bash
+$ scl
 ```
