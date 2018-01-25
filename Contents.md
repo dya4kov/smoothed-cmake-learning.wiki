@@ -2,5 +2,5 @@
 
 Table of contents:
 
-[Lesson 1: Build and Install Basics](Lesson-1.md)
-[Lesson 2: Managing Subprojects](Lesson-2.md)
+* [Lesson 1: Build and Install Basics](http://git.hpc.vniia.net/171-dsa/smoothed-cmake-learning/wikis/Lesson-1)
+* [Lesson 2: Managing Subprojects](http://git.hpc.vniia.net/171-dsa/smoothed-cmake-learning/wikis/Lesson-2)
