@@ -7,7 +7,7 @@ Open the terminal and change directory to the [smoothed-cmake-learning](https://
 $ cd path/to/smoothed-cmake-learning
 ```
 Create the file **main.cxx** and put the following code into it:
-```c++
+```cpp
 #include <iostream>
 
 #define VERSION_MAJOR 0
@@ -102,14 +102,14 @@ $ scl
 ```
 # Step 4: Set Up Include Directories with CMake
 To study the **CMake** way to handle header files let us place macro definitions of version variables from **main.cxx** to **main.h**, and include it:
-```c++
+```cpp
 // smoothed-cmake-learning/main.h
 #pragma once
 #define VERSION_MAJOR 0
 #define VERSION_MINOR 0
 #define VERSION_PATCH 0
 ```
-```c++
+```cpp
 // smoothed-cmake-learning/main.cxx
 #include <iostream>
 #include "main.h"
@@ -122,7 +122,7 @@ int main() {
 }
 ```
 As soon as files **main.cxx** and **main.h** are in the same directory, **main.h** is visible at compilation, so you can go to the **build** directory and build your project without issues. However, the proper way is to specify include directories for compiler so that you are able to use the following notation:
-```c++
+```cpp
 #include <main.h>
 ```
 It can be done with the following command in **CMakeLists.txt**:
@@ -152,7 +152,7 @@ install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/main.h DESTINATION include)
 ```
 # Step 6: Configure Headers with CMake
 **CMake** allows to configure files before building. For example, values of **CMake** variables may be passed into project header files what is convenient way to set up the `#define` statements. By the agreement, header files that should be configured are named via ".in". Now, create the file **main.h.in** in the project root directory:
-```c++
+```cpp
 #pragma once
 #define VERSION_MAJOR @VERSION_MAJOR@
 #define VERSION_MINOR @VERSION_MINOR@
