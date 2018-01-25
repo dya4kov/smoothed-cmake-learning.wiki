@@ -1,11 +1,16 @@
-# Step 1: The Ordinary Build
-
-At this step we begin with a simple executable which prints out the current version number of the project.
-Open the terminal and change directory to the [smoothed-cmake-learning](https://github.com/dya4kov/smoothed-cmake-learning) project:
-
+To begin lesson, open the terminal and change directory to the [smoothed-cmake-learning](https://github.com/dya4kov/smoothed-cmake-learning) project:
 ```bash
 $ cd path/to/smoothed-cmake-learning
 ```
+Switch to lesson 1 by typing:
+```bash
+$ git checkout lesson1
+```
+
+# Step 1: The Ordinary Build
+
+At this step we begin with a simple executable which prints out the current version number of the project.
+
 Create the file **main.cxx** and put the following code into it:
 ```cpp
 #include <iostream>
