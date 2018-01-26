@@ -9,8 +9,6 @@ $ git checkout lesson2
 
 # Step 1: Moving Sources to a Subdirectory
 
-Here **CMake**  
-
 In the project root location create the subdirectory **smoothed-math**:
 ```bash
 $ mkdir smoothed-math
@@ -21,7 +19,7 @@ $ mv main.cxx smoothed-math/smath.cxx
 $ mv main.h.in smoothed-math/version.h.in
 ```
 The instructions for **CMake** to handle these files should be described in the new **CMakeLists.txt** placed to the directory **smoothed-math**. Create **CMakeLists.txt** with the following contents:
-```CMake
+```cmake
 # project root CMakeLists.txt
 # configure file version.h.in and place it to build directory
 configure_file(
@@ -35,7 +33,7 @@ install(TARGETS smath DESTINATION bin)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/version.h DESTINATION include/smoothed-math)
 ```
 Here all the operations which have to be done with the source files are moved from the project root **CMakeLists.txt**. However, for the last one we should indicate that sources are now in the **smoothed-math** directory. It is done with the command **add_subdirectory**:
-```CMake
+```cmake
 # project root CMakeLists.txt
 project(smoothed-cmake-learning)
 # setting version variables
