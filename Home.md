@@ -2,5 +2,5 @@
 
 Table of contents:
 
-* [Lesson 1: Build and Install Basics](./Lesson-1.md)
-* [Lesson 2: Managing Subprojects](./Lesson-2.md)
+* [Lesson 1: Build and Install Basics](./https://github.com/dya4kov/smoothed-cmake-learning/wiki/Lesson-1)
+* [Lesson 2: Managing Subprojects](./https://github.com/dya4kov/smoothed-cmake-learning/wiki/Lesson-2)
