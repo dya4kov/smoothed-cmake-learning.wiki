@@ -96,8 +96,11 @@ install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/hello.h
 )
 ```
 Earlier, we used the **add_executable()** instruction to build a binary executable. Similarly, the **add_library()** provides a proper compiler options to build a library. By default, it results in a **static** library (with the .a extension), so the word **SHARED** is added to build a shared object (dynamic library). 
+
 Depending on the system, **CMake** automatically provides proper extensions: in linux shared objects usually have the extension .so, in macOS - .dylib. The given library name **hello** is prefixed by **CMake** with **lib**, so the resulting filename for the library will be **libhello.so** (**libhello.dylib**). However, the given name **hello** should be used as the reference to the library in other **CMake** instructions.
+
 The next two lines are the instructions to copy the resulting library to `prefix/lib` and the library header to `prefix/include/smoothed-math/lib`.
+
 Finally, we should **add_subdirectory(lib)** in the **CMakeLists.txt** from the parent directory **smoothed-math**:
 ```cmake
 # configure file version.h.in and place it to build directory
@@ -117,12 +120,12 @@ install(
 )
 ```
 As soon as you finished with this, please go to the **build** directory and try run **cmake** and **make** to build this project. You will notice that compiler will produce the following error: `'smoothed-math/lib/hello.h' file not found` during building the library from `smoothed-math/lib/hello.cxx`. That is because our include path is set in the project root **CMakeLists.txt** as `include_directories(${PROJECT_BINARY_DIR})`. We did that because our configured header **version.h** is placed to the build directory (**PROJECT_BINARY_DIR**) should be visible by other source files. So, the header **hello.h** which is used for the library **hello** should be referred from the project root directory (**PROJECT_SOURCE_DIR**). There are two possible ways to fix the error:
-* 1. Add both the project root and the build directories to include path:
+1. Add both the project root and the build directories to include path:
 ```cmake
 include_directories(${PROJECT_BINARY_DIR})
 include_directories(${PROJECT_SOURCE_DIR})
 ```
-* 2. Place library header **hello.h** to build directory before building a library using **configure_file()**:
+2. Place library header **hello.h** to build directory before building a library using **configure_file()**:
 ```cmake
 # smoothed-math/lib/CMakeLists.txt
 configure_file(
@@ -130,6 +133,8 @@ configure_file(
     ${CMAKE_CURRENT_BINARY_DIR}/hello.h
 )
 ...
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/hello.h
+	    DESTINATION include/smoothed-math/lib
 ```
 Both ways provide the same result, however the second requires to specify configuration for each header in the project what may be difficult if the project is large. Choose the one which you prefer.
 Try build the project again. Run:
