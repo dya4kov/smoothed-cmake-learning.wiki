@@ -149,10 +149,10 @@ You will notice that the build runs correctly and places the files as follows:
 ```
 Install the project...
 -- Install configuration: ""
--- Installing: ${CMAKE_INSTALL_PREFIX}/bin/smath
--- Installing: ${CMAKE_INSTALL_PREFIX}/include/smoothed-math/version.h
--- Installing: ${CMAKE_INSTALL_PREFIX}/lib/libgreetings.so (or libgreetings.dylib)
--- Installing: ${CMAKE_INSTALL_PREFIX}/include/smoothed-math/greetings/contents.h
+-- Installing: /your/prefix/bin/smath
+-- Installing: /your/prefix/include/smoothed-math/version.h
+-- Installing: /your/prefix/lib/libgreetings.so (or libgreetings.dylib)
+-- Installing: /your/prefix/include/smoothed-math/greetings/contents.h
 ```
 
 # Step 3: Linking a Library
@@ -195,6 +195,46 @@ $ export LD_LIBRARY_PATH=/your/prefix/lib:${LD_LIBRARY_PATH}
 After that you can execute `/your/prefix/bin/smath` which should print:
 ```
 Smoothed CMake Learning, version 0.1.0
-hello from lib!
+hello from the library greetings!
 ```
+
 # Step 4: Build a Library from Multiple Sources
+
+This step is introduced to illustrate how easy it is to extend a library using **CMake**. Add the following file to the directory **greetings**:
+```cpp
+// smoothed-math/greetings/bye.cxx
+#include <iostream>
+#include <smoothed-math/greetings/contents.h>
+
+void greetings::bye() {
+	std::cout << "bye from library greetings!" << std::endl;
+}
+```
+Next, add the function interface to the library header **contents.h**:
+```cpp
+// smoothed-math/greetings/contents.h
+#pragma once
+
+namespace greetings {
+
+void hello();
+void bye(); // new function
+
+}
+```
+Modify **CMakeLists.txt** for the library by adding the new source file **bye.cxx**:
+```cmake
+...
+add_library(greetings SHARED hello.cxx bye.cxx)
+...
+```
+That is all, the library extension complete! Try call the new function from **smath.cxx**:
+```cpp
+...
+int main() {
+...
+    greetings::bye();
+...
+}
+```
+
