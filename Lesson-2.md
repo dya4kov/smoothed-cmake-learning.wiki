@@ -81,7 +81,7 @@ and **hello.cxx**:
 #include <smoothed-math/lib/hello.h>
 
 void lib::hello() {
-	std::cout << "hello from the lib!" << std::endl;
+    std::cout << "hello from the lib!" << std::endl;
 }
 ```
 The first file, **hello.h**, provides the namespace **lib** and the **hello()** function interface. The function itself, which produce a simple message to standart output, is described in the second file **hello.cxx**. To build a library the proper **CMakeLists.txt** should also be added:
@@ -92,10 +92,10 @@ add_library(hello SHARED hello.cxx)
 install(TARGETS hello DESTINATION lib)
 # copy header to prefix/include
 install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/hello.h 
-	    DESTINATION include/smoothed-math/lib
+        DESTINATION include/smoothed-math/lib
 )
 ```
-Earlier, we used the **add_executable()** instruction to build a binary executable. Similarly, the **add_library()** provides a proper compiler options to build a library. By default, it results in a **static** library (with the .a extension), so the word **SHARED** is added to build a shared object (dynamic library). 
+Earlier, we used the **add_executable()** instruction to build a binary executable. Similarly, the **add_library()** provides a proper compiler options to build a library. By default, it results in a **static** library (with the .a extension), so the word **SHARED** is added to build a shared object (dynamic library).
 
 Depending on the system, **CMake** automatically provides proper extensions: in linux shared objects usually have the extension .so, in macOS - .dylib. The given library name **hello** is prefixed by **CMake** with **lib**, so the resulting filename for the library will be **libhello.so** (**libhello.dylib**). However, the given name **hello** should be used as the reference to the library in other **CMake** instructions.
 
@@ -115,11 +115,15 @@ add_executable(smath smath.cxx)
 install(TARGETS smath DESTINATION bin)
 # copy configured header to prefix/include
 install(
-	FILES ${CMAKE_CURRENT_BINARY_DIR}/version.h 
-	DESTINATION include/smoothed-math
+    FILES ${CMAKE_CURRENT_BINARY_DIR}/version.h 
+    DESTINATION include/smoothed-math
 )
 ```
-As soon as you finished with this, please go to the **build** directory and try run **cmake** and **make** to build this project. You will notice that compiler will produce the following error: `'smoothed-math/lib/hello.h' file not found` during building the library from `smoothed-math/lib/hello.cxx`. That is because our include path is set in the project root **CMakeLists.txt** as `include_directories(${PROJECT_BINARY_DIR})`. We did that because our configured header **version.h** is placed to the build directory (**PROJECT_BINARY_DIR**) should be visible by other source files. So, the header **hello.h** which is used for the library **hello** should be referred from the project root directory (**PROJECT_SOURCE_DIR**). There are two possible ways to fix the error:
+As soon as you finished with this, please go to the **build** directory and try run **cmake** and **make** to build this project. You will notice that compiler outputs the following error:
+```
+'smoothed-math/lib/hello.h' file not found
+``` 
+during building the library from the file `smoothed-math/lib/hello.cxx`. That is because our include path is set in the project root **CMakeLists.txt** as `include_directories(${PROJECT_BINARY_DIR})`. We did that because our configured header **version.h** is placed to the build directory (**PROJECT_BINARY_DIR**) and should be visible by other source files. So, the header **hello.h** which is used for the library **hello** should be referred from the project root directory (**PROJECT_SOURCE_DIR**). There are two possible ways to fix the error:
 1. Add both the project root and the build directories to include path:
 ```cmake
 include_directories(${PROJECT_BINARY_DIR})
@@ -134,7 +138,7 @@ configure_file(
 )
 ...
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/hello.h
-	    DESTINATION include/smoothed-math/lib
+        DESTINATION include/smoothed-math/lib
 ```
 Both ways provide the same result, however the second requires to specify configuration for each header in the project what may be difficult if the project is large. Choose the one which you prefer.
 Try build the project again. Run:
@@ -145,8 +149,45 @@ You will notice that the build runs correctly and places the files as follows:
 ```
 Install the project...
 -- Install configuration: ""
--- Installing: {prefix}/install/bin/smath
--- Installing: {prefix}/install/include/smoothed-math/version.h
--- Installing: {prefix}/install/lib/libhello.so (or libhello.dylib)
--- Installing: {prefix}/install/include/smoothed-math/lib/hello.h
+-- Installing: ${CMAKE_INSTALL_PREFIX}/bin/smath
+-- Installing: ${CMAKE_INSTALL_PREFIX}/include/smoothed-math/version.h
+-- Installing: ${CMAKE_INSTALL_PREFIX}/lib/libhello.so (or libhello.dylib)
+-- Installing: ${CMAKE_INSTALL_PREFIX}/include/smoothed-math/lib/hello.h
+```
+
+# Step 3: Linking a Library
+
+At the previous step we have successfully built a library and placed it to the installation directory indicated in **CMAKE_INSTALL_PREFIX**. However, its contents are not called from the executable **smath**. First, let us add some code to **smath.cxx**:
+```cpp
+// smoothed-math/smath.cxx
+#include <iostream>
+#include <smoothed-math/version.h>
+#include <smoothed-math/lib/hello.h> // include the library interface
+
+int main() {
+    std::cout << "Smoothed CMake Learning, " 
+              << "version "
+              << VERSION_MAJOR << "."
+              << VERSION_MINOR << "."
+              << VERSION_PATCH << std::endl;
+    lib::hello(); // call the library function
+}
+```
+Here we include the library interface described in `smoothed-math/lib/hello.h` and execute the function **hello()** after the version information output.
+
+Second, we must provide a link to the library for the executable **smath**, so that an operating system is able to load the library into memory at **smath** execution. Without that a linker will raise the error that the symbol **lib::hello()** is not found.
+
+**CMake** performs linking via the command **target_link_libraries()**. To link a library **hello** to executable **smath** one should add the proper line to `smoothed-math/CMakeLists.txt`:
+```cmake
+# add the directory lib to build the library
+add_subdirectory(lib)
+# build executable smath
+add_executable(smath smath.cxx)
+# link executable smath with the library hello
+target_link_libraries(smath hello)
+```
+Now you can build and install the project. The final setup is to provide the library location information to the operating system. For that we need to add the path `your/prefix/lib` to the environment variable **LD_LIBRARY_PATH** (**DYLD_LIBRARY_PATH** in macOS). After that you can execute `your/prefix/bin/smath` which should print:
+```
+Smoothed CMake Learning, version 0.1.0
+hello from lib!
 ```
