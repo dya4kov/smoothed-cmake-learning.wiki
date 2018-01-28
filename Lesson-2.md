@@ -186,7 +186,11 @@ add_executable(smath smath.cxx)
 # link executable smath with the library hello
 target_link_libraries(smath hello)
 ```
-Now you can build and install the project. The final setup is to provide the library location information to the operating system. For that we need to add the path `your/prefix/lib` to the environment variable **LD_LIBRARY_PATH** (**DYLD_LIBRARY_PATH** in macOS). After that you can execute `your/prefix/bin/smath` which should print:
+Now you can build and install the project. The final setup is to provide the library location information to the operating system. For that we need to add the path `/your/prefix/lib` to the environment variable **LD_LIBRARY_PATH** (**DYLD_LIBRARY_PATH** in macOS):
+```bash
+export LD_LIBRARY_PATH=/your/prefix/lib:${LD_LIBRARY_PATH}
+```
+After that you can execute `/your/prefix/bin/smath` which should print:
 ```
 Smoothed CMake Learning, version 0.1.0
 hello from lib!
