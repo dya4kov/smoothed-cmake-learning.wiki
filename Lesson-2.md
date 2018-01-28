@@ -179,16 +179,18 @@ Second, we must provide a link to the library for the executable **smath**, so t
 
 **CMake** performs linking via the command **target_link_libraries()**. To link a library **hello** to executable **smath** one should add the proper line to `smoothed-math/CMakeLists.txt`:
 ```cmake
+...
 # add the directory lib to build the library
 add_subdirectory(lib)
 # build executable smath
 add_executable(smath smath.cxx)
 # link executable smath with the library hello
 target_link_libraries(smath hello)
+...
 ```
-Now you can build and install the project. The final setup is to provide the library location information to the operating system. For that we need to add the path `/your/prefix/lib` to the environment variable **LD_LIBRARY_PATH** (**DYLD_LIBRARY_PATH** in macOS):
+Now you can build and install the project. The final setup is to provide the library location information to the operating system. To do that we need to add the path `/your/prefix/lib` to the environment variable **LD_LIBRARY_PATH** (**DYLD_LIBRARY_PATH** in macOS), so type in terminal:
 ```bash
-export LD_LIBRARY_PATH=/your/prefix/lib:${LD_LIBRARY_PATH}
+$ export LD_LIBRARY_PATH=/your/prefix/lib:${LD_LIBRARY_PATH}
 ```
 After that you can execute `/your/prefix/bin/smath` which should print:
 ```
