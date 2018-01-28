@@ -97,7 +97,7 @@ install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/contents.h
 ```
 Earlier, we used the **add_executable()** instruction to build a binary executable. Similarly, the **add_library()** provides a proper compiler options to build a library. By default, it results in a **static** library (with the .a extension), so the word **SHARED** is added to build a shared object (dynamic library).
 
-Depending on the system, **CMake** automatically provides proper extensions: in linux shared objects usually have the extension .so, in macOS - .dylib. The given library name **hello** is prefixed by **CMake** with **lib**, so the resulting filename for the library will be **libhello.so** (**libhello.dylib**). However, the given name **hello** should be used as the reference to the library in other **CMake** instructions.
+Depending on the system, **CMake** automatically provides proper extensions: in linux shared objects usually have the extension .so, in macOS - .dylib. The given library name **greetings** is prefixed by **CMake** with **lib**, so the resulting filename for the library will be **libgreetings.so** (**libgreetings.dylib**). However, the given name **greetings** should be used as the reference to the library in other **CMake** instructions.
 
 The next two lines are the instructions to copy the resulting library to `prefix/lib` and the library header to `prefix/include/smoothed-math/greetings`.
 
@@ -131,7 +131,7 @@ include_directories(${PROJECT_SOURCE_DIR})
 ```
 2. Place library header **contents.h** to build directory before building a library using **configure_file()**:
 ```cmake
-# smoothed-math/lib/CMakeLists.txt
+# smoothed-math/greetings/CMakeLists.txt
 configure_file(
     ${CMAKE_CURRENT_SOURCE_DIR}/contents.h
     ${CMAKE_CURRENT_BINARY_DIR}/contents.h
@@ -224,12 +224,14 @@ void bye(); // new function
 ```
 Modify **CMakeLists.txt** for the library by adding the new source file **bye.cxx**:
 ```cmake
+# smoothed-math/greetings/CMakeLists.txt
 ...
 add_library(greetings SHARED hello.cxx bye.cxx)
 ...
 ```
 That is all, the library extension complete! Try call the new function from **smath.cxx**:
 ```cpp
+// smoothed-math/smath.cxx
 ...
 int main() {
 ...
@@ -237,4 +239,6 @@ int main() {
 ...
 }
 ```
+
+# Step 5: Linking Multiple Libraries
 
