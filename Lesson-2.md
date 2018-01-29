@@ -188,7 +188,9 @@ add_executable(smath smath.cxx)
 target_link_libraries(smath greetings)
 ...
 ```
-Now you can build and install the project. The final setup is to provide the library location information to the operating system. To do that we need to add the path `/your/prefix/lib` to the environment variable **LD_LIBRARY_PATH** (**DYLD_LIBRARY_PATH** in macOS), so type in terminal:
+Now you can build and install the project. One should note that as soon as library name **greetings** is added to our build system somewhere, it may be used accross other **CMakeLists.txt**. All the targets which depend on this particular library will be built and linked to it after the library is built.
+
+The final setup is to provide the library location information to the operating system for the proper execution. To do that we need to add the path `/your/prefix/lib` to the environment variable **LD_LIBRARY_PATH** (**DYLD_LIBRARY_PATH** in macOS), so type in terminal:
 ```bash
 $ export LD_LIBRARY_PATH=/your/prefix/lib:${LD_LIBRARY_PATH}
 ```
@@ -242,3 +244,4 @@ int main() {
 
 # Step 5: Linking Multiple Libraries
 
+Let us add one more sample library. 

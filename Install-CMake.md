@@ -14,7 +14,12 @@ $ sudo "/Applications/CMake.app/Contents/bin/cmake-gui" --install
 ```
 or add the desired location:
 ```bash
-$ sudo "/Applications/CMake.app/Contents/bin/cmake-gui" --install=/your/cmake/path
+$ sudo "/Applications/CMake.app/Contents/bin/cmake-gui" --install=/your/cmake/path/bin
+```
+Do not forget to add `/your/cmake/path` to the **PATH** variable:
+```bash
+$ export PATH=/your/cmake/path/bin:${PATH}
 ```
 
 ## Linux
+
