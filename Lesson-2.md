@@ -244,4 +244,63 @@ int main() {
 
 # Step 5: Linking Multiple Libraries
 
-Let us add one more sample library. 
+Let us add one more sample library. Create the directory `smoothed-math/fruits` and put here the files:
+```cpp
+// smoothed-math/fruits/contents.h
+#pragma once
+
+namespace fruits {
+
+void apple();
+void banana();
+
+}
+```
+```cpp
+// smoothed-math/fruits/apple.cxx
+#include <iostream>
+#include <smoothed-math/fruits/contents.h>
+
+void fruits::apple() {
+    std::cout << "I am an apple!" << std::endl;
+}
+```
+```cpp
+// smoothed-math/fruits/banana.cxx
+#include <iostream>
+#include <smoothed-math/fruits/contents.h>
+
+void fruits::banana() {
+    std::cout << "I am a banana!" << std::endl;
+}
+```
+
+## Exercise: Add CMakeLists.txt to build the library "fruits"
+
+After finishing with the exercise, do not forget to **add_subdirectory(fruits)** to `smoothed-math/CMakeLists.txt`. In **smath.cxx** add some fruit function calls:
+```cpp
+// smoothed-math/smath.cxx
+#include <iostream>
+#include <smoothed-math/version.h>
+#include <smoothed-math/greetings/contents.h>
+#include <smoothed-math/fruits/contents.h> // added library interface
+
+int main() {
+    std::cout << "Smoothed CMake Learning, " 
+              << "version "
+              << VERSION_MAJOR << "."
+              << VERSION_MINOR << "."
+              << VERSION_PATCH << std::endl;
+    greetings::hello();
+    fruits::apple();  // new library
+    fruits::banana(); // function calls
+    greetings::bye();
+}
+```
+Finally, link libraries **fruits** and **greetings** with the **smath** executable:
+```cmake
+# smoothed-math/CMakeLists.txt
+...
+target_link_libraries(smath greetings fruits)
+...
+```
