@@ -1,4 +1,4 @@
-**CMake** installation files for all popular platforms  may be found at its official website [https://cmake.org/download](https://cmake.org/download). There are two ways to install **CMake** - using pre-built binary distributions for specific systems or building it from source files for your platform.
+**CMake** installation files for all popular platforms  may be found at its official website [https://cmake.org/download](https://cmake.org/download). There are two ways to install **CMake**: using pre-built binary distributions for specific systems or building it from source files for your platform.
 
 # Install Binary Distributions
 
@@ -23,3 +23,4 @@ $ export PATH=/your/cmake/path/bin:${PATH}
 
 ## Linux
 
+Download file [cmake-x.y.z-Darwin-x86_64.dmg](https://cmake.org/download) where x.y.z - the current version. Click to open it, the usual macOS installation window should appear.

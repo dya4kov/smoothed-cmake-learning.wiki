@@ -6,3 +6,6 @@ Switch to lesson 3 by typing:
 ```bash
 $ git checkout lesson3
 ```
+You should also have [Boost C++ libraries](boost.org) installed: the instructions can be found [here](https://github.com/dya4kov/smoothed-cmake-learning/wiki/Install-Boost).
+
+# 
