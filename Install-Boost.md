@@ -79,3 +79,33 @@ For the purposes of the Smoothed CMake Learning project let us build the **pytho
 $ b2 --build-dir=/path/to/boost-build --prefix=/path/to/boost-install toolset=gcc variant=release cxxflags="-std=c++11" install --with-python --with-program_options
 ```
 If your **prefix** requires superuser priveleges do not forget to start the previous command with **sudo**.
+
+# Using Boost libraries with CMake
+
+**CMake** provides its standart tools for searching and using Boost libraries. In the **CMake** installation directory (`/path/to/cmake-prefix`) one may visit `share/cmake-x.y/Modules`. The file **FindBoost.cmake** provides the instructions to **CMake** to handle Boost libraries. For our case with the manual Boost installation the following options are useful:
+```cmake
+set(BOOST_ROOT /path/to/boost-install)
+set(Boost_NO_BOOST_CMAKE           ON)
+set(Boost_USE_RELEASE_LIBS         ON)
+set(Boost_USE_MULTITHREADED        ON)
+```
+The variable **BOOST_ROOT** should keep the prefix path for our Boost installation. Some Boost distributions provide tools for libraries building with **CMake** what results in **.cmake** configuration file which contains package informaiton. **Boost_NO_BOOST_CMAKE** is **ON** to disable search for this file - we use the standart Boost installation with **Boost.Build** which does not provide **.cmake** configuration file. Other two variables are optional - the build above is already a release multithreaded version. They are useful if we have the complete setup of Boost with different variants.
+
+After the initial Boost variables are set, one may use:
+```cmake
+find_package(Boost)
+```
+to find all available Boost libraries, or
+```cmake
+find_package(Boost COMPONENTS program_options iostreams)
+```
+to select only the required libraries. If one of the the requested libraries is missing, the variable **Boost_FOUND** will be set to **OFF** (false), but **CMake** will produce the build files. The option **REQUIRED** may be used to stop **CMake** execution if there is no requested library:
+```cmake
+find_package(Boost COMPONENTS REQUIRED program_options)
+```
+If the command succeeds it will produce the proper variables **Boost_INCLUDE_DIRS** and **Boost_LIBRARIES**. Finally, to set include directories for Boost and link with the Boost libraries one can use:
+```cmake
+include_directories(${Boost_INCLUDE_DIRS})
+...
+target_link_libraries(target ${Boost_LIBRARIES})
+```
