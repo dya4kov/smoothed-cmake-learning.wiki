@@ -105,7 +105,9 @@ find_package(Boost COMPONENTS REQUIRED program_options)
 ```
 If the command succeeds it will produce the proper variables **Boost_INCLUDE_DIRS** and **Boost_LIBRARIES**. Finally, to set include directories for Boost and link with the Boost libraries one can use:
 ```cmake
-include_directories(${Boost_INCLUDE_DIRS})
-...
-target_link_libraries(target ${Boost_LIBRARIES})
+if(Boost_FOUND)
+  include_directories(${Boost_INCLUDE_DIRS})
+  ...
+  target_link_libraries(target ${Boost_LIBRARIES})
+endif()
 ```
